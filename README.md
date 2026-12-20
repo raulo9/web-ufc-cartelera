@@ -26,9 +26,8 @@ Proyecto de la asignatura de **Interfaces Web** (2.º DAW).
 - **DOM:** todo el contenido dinámico se crea con `createElement` y `textContent`, nunca con `innerHTML`.
 - **Pocas peticiones:** el plan gratuito permite 100 al día. La paginación trabaja con los datos ya descargados y el récord de los cromos se guarda en `localStorage`.
 - **Scripts** cargados con `defer`, en modo estricto y comentados.
-- **Responsive, mobile first:** probado a 360, 768 y 1280 px, sin scroll horizontal. En móvil y tablet hay un menú hamburguesa.
+- **Responsive, mobile first:** probado a 360 y 1280 px, sin scroll horizontal. En móvil y tablet hay un menú hamburguesa.
 - **Accesibilidad:** HTML semántico, `alt` en todas las imágenes, foco visible, `aria-live` en los mensajes, `aria-expanded` en el menú, `aria-pressed` en los filtros y respeto a «reducir movimiento».
-- **Validación:** los 5 HTML y el CSS pasan los validadores del W3C sin errores.
 
 <img src="capturas/movil.png" alt="La portada en un móvil" width="260">
 
