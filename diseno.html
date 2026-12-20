@@ -264,12 +264,45 @@
         <!-- ===================== 6. Capturas ===================== -->
         <section aria-labelledby="capturas">
             <h2 id="capturas">6. Capturas</h2>
-            <p>Pestaña Network de DevTools con las peticiones con código 200:</p>
-            <img src="capturas/network.png" alt="Pestaña Network de DevTools con la petición a la API (records?id=194) con código 200" width="1917" height="887" loading="lazy">
-            <p>Móvil (360 px):</p>
-            <img src="capturas/movil.png" alt="Web en móvil de 360 px de ancho con el buscador y el menú" width="360" height="800" loading="lazy">
-            <p>Ordenador (1280 px):</p>
-            <img src="capturas/ordenador.png" alt="Web en ordenador de 1280 px de ancho con el buscador y el ranking de peso pesado" width="1280" height="1260" loading="lazy">
+            <p>Pulsa cualquier captura para verla a tamaño real.</p>
+
+            <!-- Responsive: el móvil y el ordenador juntos para comparar la misma portada.
+                 Cada captura va en un <figure> con su <figcaption>, y el marco (móvil o
+                 ventana del navegador) es solo CSS. -->
+            <h3>Responsive: móvil y ordenador</h3>
+            <div class="capturas-responsive">
+                <figure class="captura">
+                    <a class="captura-marco captura-marco--movil" href="capturas/movil.png" target="_blank" rel="noopener">
+                        <img src="capturas/movil.png" alt="Web en móvil de 360 px de ancho con el buscador y el menú" width="360" height="800" loading="lazy">
+                    </a>
+                    <figcaption>
+                        <strong>Móvil · 360 px</strong>
+                        Una sola columna y menú hamburguesa. Sin scroll horizontal.
+                    </figcaption>
+                </figure>
+
+                <figure class="captura">
+                    <a class="captura-marco captura-marco--navegador" href="capturas/ordenador.png" target="_blank" rel="noopener">
+                        <img src="capturas/ordenador.png" alt="Web en ordenador de 1280 px de ancho con el buscador y el ranking de peso pesado" width="1280" height="1260" loading="lazy">
+                    </a>
+                    <figcaption>
+                        <strong>Ordenador · 1280 px</strong>
+                        Menú completo arriba y las tarjetas en rejilla de varias columnas.
+                    </figcaption>
+                </figure>
+            </div>
+
+            <!-- Network: a todo el ancho, porque es la captura con más detalle -->
+            <h3>Peticiones a la API en la pestaña Network</h3>
+            <figure class="captura">
+                <a class="captura-marco captura-marco--navegador" href="capturas/network.png" target="_blank" rel="noopener">
+                    <img src="capturas/network.png" alt="Pestaña Network de DevTools con la petición a la API (records?id=194) con código 200" width="1917" height="887" loading="lazy">
+                </a>
+                <figcaption>
+                    <strong>DevTools · Network</strong>
+                    La petición a la API (<code>records?id=194</code>) responde con código <code>200</code>.
+                </figcaption>
+            </figure>
         </section>
 
     </main>

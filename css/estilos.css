@@ -1608,6 +1608,115 @@ button:disabled {
   padding: 0 0.15rem;
 }
 
+/* Capturas del documento: cada una es una tarjeta con su marco y su pie.
+   En móvil van una debajo de otra; desde 700 px el móvil y el ordenador
+   se ponen lado a lado (el móvil con su ancho fijo y el ordenador ocupa el resto). */
+.capturas-responsive {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.captura {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+  padding: 1rem;
+  background: var(--gris);
+  border: 1px solid var(--gris-claro);
+  border-radius: 10px;
+}
+
+.capturas-responsive .captura {
+  margin: 0;
+}
+
+/* El enlace es el marco: al pulsar abre la imagen a tamaño real */
+.captura-marco {
+  display: block;
+  overflow: hidden;
+  background: var(--negro);
+  border: 1px solid var(--gris-claro);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.captura-marco:hover,
+.captura-marco:focus-visible {
+  border-color: var(--rojo);
+  transform: translateY(-2px);
+}
+
+.captura-marco img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Marco de móvil: bordes gruesos y redondeados, centrado y estrecho */
+.captura-marco--movil {
+  width: 100%;
+  max-width: 230px;
+  margin: 0 auto;
+  border: 8px solid #2f2f2f;
+  border-radius: 26px;
+}
+
+/* Marco de ventana del navegador: barra de arriba con los tres puntos (solo CSS) */
+.captura-marco--navegador {
+  border-radius: 8px;
+}
+
+.captura-marco--navegador::before {
+  content: "";
+  display: block;
+  height: 22px;
+  background:
+    radial-gradient(circle, #ff5f57 4px, transparent 5px) 12px 50% / 12px 12px no-repeat,
+    radial-gradient(circle, #febc2e 4px, transparent 5px) 28px 50% / 12px 12px no-repeat,
+    radial-gradient(circle, #28c840 4px, transparent 5px) 44px 50% / 12px 12px no-repeat,
+    #2f2f2f;
+}
+
+.captura figcaption {
+  color: var(--gris-texto);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.captura figcaption strong {
+  display: block;
+  color: var(--blanco);
+  font-family: var(--fuente-titulos);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.2rem;
+}
+
+@media (min-width: 700px) {
+  .capturas-responsive {
+    grid-template-columns: 260px 1fr;
+    align-items: stretch;
+  }
+
+  /* El pie de foto queda abajo en las dos tarjetas aunque las fotos midan distinto */
+  .capturas-responsive .captura figcaption {
+    margin-top: auto;
+  }
+
+  .capturas-responsive .captura-marco--navegador {
+    margin-top: auto;
+    margin-bottom: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .captura-marco { transition: none; }
+  .captura-marco:hover,
+  .captura-marco:focus-visible { transform: none; }
+}
+
 /* ---------- Tableta (600 px o más): 2 tarjetas por fila ---------- */
 @media (min-width: 600px) {
   .rejilla {
