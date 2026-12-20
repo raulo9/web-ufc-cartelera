@@ -1636,6 +1636,7 @@ button:disabled {
 .captura-marco {
   display: block;
   overflow: hidden;
+  text-decoration: none;
   background: var(--negro);
   border: 1px solid var(--gris-claro);
   transition: border-color 0.2s, transform 0.2s;
@@ -1695,20 +1696,82 @@ button:disabled {
 }
 
 @media (min-width: 700px) {
+  /* subgrid: las dos tarjetas comparten filas, así el dispositivo ocupa la
+     misma altura y los pies de foto empiezan a la misma altura */
   .capturas-responsive {
     grid-template-columns: 260px 1fr;
-    align-items: stretch;
+    grid-template-rows: 1fr auto;
   }
 
-  /* El pie de foto queda abajo en las dos tarjetas aunque las fotos midan distinto */
+  .capturas-responsive .captura {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    align-items: center;
+  }
+
   .capturas-responsive .captura figcaption {
-    margin-top: auto;
+    align-self: start;
   }
+}
 
-  .capturas-responsive .captura-marco--navegador {
-    margin-top: auto;
-    margin-bottom: auto;
-  }
+/* Monitor del ordenador: marco oscuro, barra con los tres puntos y la URL,
+   pantalla 16:10 y un pie dibujado con clip-path */
+.monitor {
+  width: 100%;
+}
+
+.captura-marco--ordenador {
+  border: 6px solid #3a3a3a;
+  border-bottom-width: 14px;
+  border-radius: 10px;
+}
+
+.monitor-barra {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 26px;
+  padding-left: 52px; /* hueco para los tres puntos */
+  background:
+    radial-gradient(circle, #ff5f57 4px, transparent 5px) 8px 50% / 12px 12px no-repeat,
+    radial-gradient(circle, #febc2e 4px, transparent 5px) 24px 50% / 12px 12px no-repeat,
+    radial-gradient(circle, #28c840 4px, transparent 5px) 40px 50% / 12px 12px no-repeat,
+    #3a3a3a;
+}
+
+.monitor-url {
+  flex: 1;
+  max-width: 60%;
+  margin: 0 auto 0 0.5rem;
+  padding: 0.1rem 0.6rem;
+  background: var(--negro);
+  border-radius: 999px;
+  color: var(--gris-texto);
+  font-size: 0.72rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Se ve la parte de arriba de la captura, como en una pantalla real.
+   Al pulsar se abre la captura entera. */
+.captura-marco--ordenador img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Pie del monitor: un trapecio y debajo la base */
+.monitor::after {
+  content: "";
+  display: block;
+  width: 38%;
+  height: 30px;
+  margin: 0 auto;
+  background: linear-gradient(#4a4a4a, #333);
+  clip-path: polygon(22% 0, 78% 0, 100% 75%, 100% 100%, 0 100%, 0 75%);
+  border-radius: 0 0 6px 6px;
 }
 
 @media (prefers-reduced-motion: reduce) {
