@@ -272,7 +272,8 @@ async function cargarLuchadores(parametros, descripcion) {
     guardarNombres(lista);
 
     if (lista.length === 0) {
-      mostrarEstado("No se ha encontrado ningún luchador " + descripcion + ". Prueba con otro nombre.");
+      // "ningún luchador" va en singular: "que coinciden" pasa a "que coincida"
+      mostrarEstado("No se ha encontrado ningún luchador " + descripcion.replace("que coinciden", "que coincida") + ". Prueba con otro nombre.");
       return;
     }
 

@@ -22,6 +22,7 @@ function cambiarMenu(abrir) {
   botonMenu.setAttribute("aria-label", abrir ? "Cerrar menú" : "Abrir menú");
 }
 
+// menuAbierto: el estado del menú lo guarda aria-expanded, así no hace falta otra variable
 function menuAbierto() {
   return botonMenu.getAttribute("aria-expanded") === "true";
 }
